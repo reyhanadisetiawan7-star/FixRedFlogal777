@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banding WA Auto - BY FLOGAL777</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{max-width:600px;width:100%;background:#1e293b;border-radius:20px;padding:30px;border:2px solid #22c55e}
+.logo{text-align:center;margin-bottom:25px}
+.logo h1{color:#22c55e;font-size:24px}
+.logo p{color:#f59e0b;font-weight:bold}
+label{display:block;margin:15px 0 5px;font-weight:bold}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:15px}
+button{width:100%;padding:16px;margin-top:20px;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;background:#22c55e;color:#000}
+button:hover{background:#4ade80}
+.note{margin-top:15px;font-size:12px;color:#94a3b8;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <h1>⚡ BANDING WA AUTO</h1>
+    <p>BY FLOGAL777</p>
+  </div>
+
+  <label>Masukkan Nomor WA</label>
+  <input type="text" id="nomor" placeholder="Contoh: 6288215093476" oninput="updateLink()">
+
+  <label>Nama Bisnis</label>
+  <input type="text" id="bisnis" value="Freelance Pelajaran" oninput="updateLink()">
+
+  <button onclick="kirimOtomatis()">KIRIM KE GMAIL SUPPORT WA</button>
+  
+  <p class="note">Email Tujuan: support@support.whatsapp.com | Text auto keisi</p>
+</div>
+
+<script>
+function buatText(nomor, bisnis){
+  return `Subject: Appeal for International Number +${nomor}
+
+Hello WhatsApp Team,
+
+I am having trouble logging into my WhatsApp Business account with number +${nomor}.
+
+I bought this number legally to use for my business "${bisnis}" in Indonesia. 
+I serve customers in Indonesia and other countries.
+
+When I try to log in, it shows "Login Unavailable" or red warning. 
+I have not violated any policy. I do not send spam.
+
+Please help me review and restore access to this number. 
+It is important for my business communication.
+
+Thank you.
+Phone: +${nomor}
+Country: Indonesia`;
+}
+
+function kirimOtomatis(){
+  let nomor = document.getElementById('nomor').value.trim();
+  let bisnis = document.getElementById('bisnis').value.trim();
+  
+  if(nomor == ""){ alert("Isi nomor dulu Reyhan!"); return; }
+  
+  let text = buatText(nomor, bisnis);
+  let subject = `Appeal for International Number +${nomor}`;
+  
+  // Langsung buka Gmail dengan To + Subject + Body udah keisi semua
+  let gmailLink = `https://mail.google.com/mail/?view=cm&fs=1&to=support@support.whatsapp.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  
+  window.open(gmailLink, '_blank');
+}
+</script>
+</body>
+</html>
